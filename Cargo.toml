@@ -1,0 +1,58 @@
+[package]
+name = "prism"
+version = "4.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Bulk image and video compressor that uses your GPU and checks its own work"
+license = "CC-BY-NC-4.0"
+repository = "https://github.com/visiuun/prism"
+publish = false
+
+[build-dependencies]
+embed-resource = "3"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow"] }
+rfd = "0.17"
+raw-window-handle = "0.6"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff"] }
+jxl-oxide = "0.12"
+brotli-decompressor = "5"
+webp = "0.3"
+libwebp-sys = "0.9"
+rgb = "0.8"
+tiff = "0.11"
+zune-jpeg = "0.5"
+mozjpeg = "0.10"
+ravif = "0.13"
+rav1d = { version = "1.1", default-features = false, features = ["asm", "bitdepth_8", "bitdepth_16"] }
+lcms2 = "6.3"
+fast_image_resize = "6.2"
+oxipng = { version = "10.2", default-features = false, features = ["parallel"] }
+png = "0.18"
+gif = "0.14"
+rusqlite = { version = "0.43", features = ["bundled"] }
+notify = "9"
+sha1 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "9", default-features = false, features = ["deflate", "deflate64"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_System_Threading", "Win32_System_Power", "Win32_System_SystemInformation", "Win32_UI_Shell_Common", "Win32_System_JobObjects", "Win32_System_Console", "Win32_Security"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Quicker optimised builds while iterating: cargo build --profile fast
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 3
